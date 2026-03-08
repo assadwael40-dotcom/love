@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wael ❤️ Love</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#0f172a,#020617);
+color:white;
+text-align:center;
+}
+
+header{
+padding:40px;
+}
+
+h1{
+color:#ff4d6d;
+font-size:40px;
+}
+
+.container{
+max-width:700px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:#1e293b;
+padding:25px;
+margin:20px 0;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+img{
+width:100%;
+border-radius:12px;
+margin-top:15px;
+}
+
+.buttons{
+margin-top:15px;
+}
+
+button{
+padding:12px 18px;
+margin:6px;
+border:none;
+border-radius:25px;
+background:#ff4d6d;
+color:white;
+font-size:15px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#ff2e5f;
+}
+
+.hidden{
+display:none;
+}
+
+.heart{
+position:fixed;
+color:#ff4d6d;
+font-size:25px;
+animation:float 5s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh)}
+100%{transform:translateY(-10vh)}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Wael ❤️ My Love</h1>
+<p>مش مجرد موقع… ده عالم خاص بينا</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>صورتنا</h2>
+
+<img src="us.jpg">
+
+</div>
+
+<div class="card">
+
+<h2>صورتك</h2>
+
+<img src="her.jpg">
+
+</div>
+
+<div class="card">
+
+<h2>بقالنا مع بعض</h2>
+
+<p id="days"></p>
+
+</div>
+
+<div class="card">
+
+<h2>عيد ميلادك 🎂</h2>
+
+<p>25 / 11 / 2010</p>
+
+</div>
+
+<div class="card">
+
+<h2>الأزرار</h2>
+
+<div class="buttons">
+
+<button onclick="love()">💌 رسالة حب</button>
+
+<button onclick="showPic()">📸 عرض الصورة</button>
+
+<button onclick="hearts()">❤️ قلوب</button>
+
+</div>
+
+<p id="msg" class="hidden">
+
+أنا بحبك بجد ❤️  
+وكل يوم معاكي بيبقى أجمل من اللي قبله.
+
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+let startDate = new Date();
+startDate.setMonth(startDate.getMonth() - 5);
+
+function update(){
+
+let now=new Date();
+
+let diff=now-startDate;
+
+let days=Math.floor(diff/(1000*60*60*24));
+
+document.getElementById("days").innerHTML=days+" يوم ❤️";
+
+}
+
+setInterval(update,1000);
+
+update();
+
+function love(){
+
+document.getElementById("msg").style.display="block";
+
+}
+
+function showPic(){
+
+alert("دي أجمل صورة لينا ❤️");
+
+}
+
+function hearts(){
+
+for(let i=0;i<20;i++){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"%";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),5000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
